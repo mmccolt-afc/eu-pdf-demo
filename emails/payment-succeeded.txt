@@ -1,0 +1,15 @@
+Subject: Payment received: €35.09
+
+Thank you! We received your payment.
+
+Invoice: EU-2027-000001
+Amount: €35.09
+Plan: Starter
+Paid until: 1 February 2027
+
+See invoices: /eu-pdf-demo/dashboard/billing
+
+Invoice ID for support: inv_1.
+
+-- 
+EU PDF · PDF and chart API · data stored in the EU

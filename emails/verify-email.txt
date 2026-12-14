@@ -1,0 +1,10 @@
+Subject: Confirm your e-mail for EU PDF
+
+Welcome to EU PDF! Please confirm that a@example.com is your address.
+
+Confirm e-mail: https://app.test/verify-email?t=x
+
+The link works for 48 hours. If you did not sign up, ignore this message.
+
+-- 
+EU PDF · PDF and chart API · data stored in the EU

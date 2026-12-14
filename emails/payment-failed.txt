@@ -1,0 +1,13 @@
+Subject: Payment failed: please check your card
+
+We could not charge your card (insufficient funds). Your plan keeps working for now. We will try again; you can also pay now or use another card.
+
+Amount: $29.00
+Plan: Pro
+
+Pay or change the card: /eu-pdf-demo/dashboard/billing
+
+Invoice ID for support: inv_1.
+
+-- 
+EU PDF · PDF and chart API · data stored in the EU

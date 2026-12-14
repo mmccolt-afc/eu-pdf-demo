@@ -1,0 +1,8 @@
+Subject: Your EU PDF account was deleted
+
+As you asked, your account and its data were deleted: API keys, templates, files and request logs. Invoices are kept as the law requires.
+
+If this was not you, write to support@example.com at once.
+
+-- 
+EU PDF · PDF and chart API · data stored in the EU

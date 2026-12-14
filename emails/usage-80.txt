@@ -1,0 +1,9 @@
+Subject: You have used 80% of your PDFs this month
+
+8,000 of 10,000 PDFs are used; the period renews on 1 February 2027. If you need more, upgrade the plan before the limit is reached.
+
+Plans and usage: /eu-pdf-demo/dashboard/billing
+
+-- 
+EU PDF · PDF and chart API · data stored in the EU
+You can turn usage e-mails off in the dashboard under Account.

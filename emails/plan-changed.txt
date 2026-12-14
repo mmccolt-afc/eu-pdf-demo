@@ -1,0 +1,8 @@
+Subject: Your plan is now Pro
+
+Your plan changed from Starter to Pro on 1 January 2027.
+
+Plan and billing: /eu-pdf-demo/dashboard/billing
+
+-- 
+EU PDF · PDF and chart API · data stored in the EU

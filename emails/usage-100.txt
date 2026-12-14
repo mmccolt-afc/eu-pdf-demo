@@ -1,0 +1,9 @@
+Subject: You have used all 500 chart images for this month
+
+New chart images are refused until your period renews on 1 February 2027. Upgrade the plan to continue right away.
+
+Plans and usage: /eu-pdf-demo/dashboard/billing
+
+-- 
+EU PDF · PDF and chart API · data stored in the EU
+You can turn usage e-mails off in the dashboard under Account.

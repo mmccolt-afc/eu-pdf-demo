@@ -1,0 +1,12 @@
+Subject: Welcome to EU PDF
+
+Your account is ready. On the Free plan you can create 100 PDFs a month, with charts and ready-made templates (invoice, receipt, report and more).
+
+Three steps to your first PDF: create an API key in the dashboard, send HTML or pick a template, receive the PDF in the response.
+
+Open the dashboard: /eu-pdf-demo/dashboard/keys
+
+Questions? Just reply to this e-mail or write to support@example.com.
+
+-- 
+EU PDF · PDF and chart API · data stored in the EU

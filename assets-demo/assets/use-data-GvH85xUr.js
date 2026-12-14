@@ -1,1 +1,0 @@
-import{p as e,u as t}from"./root-CWVxCyoW.js";import{t as n}from"./api-Bf93qF2Q.js";var r=e(t(),1);function i(e){let[t,i]=r.useState(null),[a,o]=r.useState(null),s=r.useCallback(()=>{o(null),n.get(e).then(i,e=>o(e.message))},[e]);return r.useEffect(s,[s]),{data:t,error:a,reload:s,set:i}}export{i as t};
