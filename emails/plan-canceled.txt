@@ -5,4 +5,4 @@ As you asked, your Pro plan will not renew. Until 1 February 2027 nothing change
 Keep my plan: /eu-pdf-demo/dashboard/billing
 
 -- 
-EU PDF · PDF and chart API · data stored in the EU
+Plotham · PDF and chart API · data stored in the EU

@@ -5,5 +5,5 @@ Subject: You have used 80% of your PDFs this month
 Plans and usage: /eu-pdf-demo/dashboard/billing
 
 -- 
-EU PDF · PDF and chart API · data stored in the EU
+Plotham · PDF and chart API · data stored in the EU
 You can turn usage e-mails off in the dashboard under Account.

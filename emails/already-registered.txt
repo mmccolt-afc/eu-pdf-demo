@@ -1,6 +1,6 @@
-Subject: Your EU PDF account
+Subject: Your Plotham account
 
-Someone tried to sign up for EU PDF with a@example.com, but you already have an account. If it was you, sign in or reset your password.
+Someone tried to sign up for Plotham with a@example.com, but you already have an account. If it was you, sign in or reset your password.
 
 Sign in: https://app.test/login
 
@@ -9,4 +9,4 @@ Forgot your password? Reset it here: https://app.test/forgot-password
 If it was not you, you can ignore this message.
 
 -- 
-EU PDF · PDF and chart API · data stored in the EU
+Plotham · PDF and chart API · data stored in the EU

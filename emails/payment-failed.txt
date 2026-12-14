@@ -10,4 +10,4 @@ Pay or change the card: /eu-pdf-demo/dashboard/billing
 Invoice ID for support: inv_1.
 
 -- 
-EU PDF · PDF and chart API · data stored in the EU
+Plotham · PDF and chart API · data stored in the EU
