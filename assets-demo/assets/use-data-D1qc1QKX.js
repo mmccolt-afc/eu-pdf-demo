@@ -1,0 +1,1 @@
+import{a as e,n as t}from"./jsx-runtime-Bf270uCm.js";import{t as n}from"./api-DRF_hEVf.js";var r=e(t(),1);function i(e){let[t,i]=r.useState(null),[a,o]=r.useState(null),s=r.useCallback(()=>{o(null),n.get(e).then(i,e=>o(e.message))},[e]);return r.useEffect(s,[s]),{data:t,error:a,reload:s,set:i}}export{i as t};
