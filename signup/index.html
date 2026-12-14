@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EEU%3C/text%3E%3C/svg%3E">
+<title>Create an account · EU PDF</title>
+<link rel="stylesheet" href="/eu-pdf-demo/assets-demo/assets/main-COJZ0Pw4.css">
+</head>
+<body class="min-h-screen bg-background text-foreground">
+<header class="flex h-14 items-center justify-between border-b bg-card px-6">
+  <a class="flex items-center gap-2 font-semibold tracking-tight" href="/eu-pdf-demo/dashboard/">
+    <span class="inline-flex size-7 items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground">EU</span>
+    EU PDF
+  </a>
+  <nav class="text-sm"><a class="text-muted-foreground hover:text-foreground" href="/eu-pdf-demo/login/">Sign in</a></nav>
+</header>
+<main class="mx-auto w-full max-w-md px-4 py-10 sm:py-16">
+<div class="rounded-xl border bg-card text-card-foreground shadow-sm">
+  <div class="grid gap-1.5 p-6 pb-2">
+    <h1 class="text-xl font-semibold tracking-tight">Create your account</h1>
+<p class="text-sm text-muted-foreground">Free plan: 100 PDFs a month, no card needed.</p>  </div>
+  <div class="grid gap-4 p-6 pt-4">
+
+  
+  <form method="get" action="/eu-pdf-demo/dashboard/" class="grid gap-4">
+    
+    <div class="grid gap-2">
+  <label for="email" class="text-sm font-medium leading-none">Work e-mail</label>
+  <input id="email" type="email" value="" autocomplete="email" required autofocus
+    class="h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+</div>
+
+    <div class="grid gap-2">
+  <label for="password" class="text-sm font-medium leading-none">Password</label>
+  <input id="password" type="password" value="" autocomplete="new-password" required minlength="10" maxlength="256"
+    class="h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+<p class="text-xs text-muted-foreground">At least 10 characters.</p></div>
+
+    <label class="flex items-start gap-2 text-sm"><input type="checkbox" value="yes" required class="mt-0.5 size-4 accent-[var(--primary)]"> I accept the terms of service and the privacy policy.</label>
+    <button type="submit" class="inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs transition-colors hover:bg-primary/90">Create account</button>
+
+  </form>
+<div class="relative text-center text-xs text-muted-foreground"><span class="relative z-10 bg-card px-2">or</span><div class="absolute inset-x-0 top-1/2 border-t"></div></div>
+<div class="grid gap-2">
+<a href="/eu-pdf-demo/dashboard/?google" class="inline-flex h-9 items-center justify-center rounded-md border bg-background px-4 text-sm font-medium shadow-xs hover:bg-accent">Continue with Google</a><a href="/eu-pdf-demo/dashboard/?github" class="inline-flex h-9 items-center justify-center rounded-md border bg-background px-4 text-sm font-medium shadow-xs hover:bg-accent">Continue with GitHub</a></div>
+  </div>
+</div>
+
+<p class="mt-6 text-center text-sm text-muted-foreground">Already have an account? <a class="font-medium text-primary hover:underline" href="/eu-pdf-demo/login/">Sign in</a></p>
+</main>
+<footer class="pb-10 text-center text-xs text-muted-foreground">EU PDF · PDF and chart API · Data stored in the EU</footer>
+</body>
+</html>
