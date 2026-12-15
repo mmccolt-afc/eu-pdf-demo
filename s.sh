@@ -82,6 +82,9 @@ PasswordAuthentication no
 KbdInteractiveAuthentication no
 PermitRootLogin no
 EOF
+    # Ubuntu 24.04 starts sshd on the first connection, and only then creates /run/sshd,
+    # without which "sshd -t" fails.
+    install -d -m 0755 /run/sshd
     sshd -t
     systemctl try-reload-or-restart ssh
 fi
