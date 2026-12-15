@@ -181,7 +181,7 @@ if [ ! -f "$env_file" ]; then
 fi
 
 say "7/9 Web server (Caddy)"
-install -d -m 755 -o "$APP_USER" -g "$APP_USER" /srv/plotham /srv/plotham/public /srv/plotham/staging
+install -d -m 755 -o "$APP_USER" -g "$APP_USER" /srv/plotham /srv/plotham/public /srv/plotham/staging /srv/plotham/production
 install -d -m 755 /usr/local/lib/plotham /etc/plotham
 if [ "$TEST" = 1 ]; then touch /etc/plotham/test-mode; else rm -f /etc/plotham/test-mode; fi
 {
@@ -223,7 +223,9 @@ visudo -cqf /etc/sudoers.d/plotham-apply
 cat > /etc/caddy/Caddyfile <<'PLOTHAM_CADDYFILE_END'
 # Caddy on the Plotham server (task 1.2): HTTPS with Let's Encrypt certificates.
 # Installed by setup.sh, later versions by /usr/local/sbin/plotham-apply (deploy.sh).
-# Staging is not for search engines: every answer carries X-Robots-Tag: noindex.
+# Production: plotham.com and its subdomains (127.0.0.1:8091). Staging:
+# staging.plotham.com and *.staging.plotham.com (127.0.0.1:8090); staging is not for
+# search engines, so every answer there carries X-Robots-Tag: noindex.
 {
 	servers {
 		protocols h1 h2 h3
@@ -235,7 +237,6 @@ cat > /etc/caddy/Caddyfile <<'PLOTHAM_CADDYFILE_END'
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
-		X-Robots-Tag "noindex, nofollow"
 		-Server
 	}
 	encode zstd gzip
@@ -246,8 +247,55 @@ cat > /etc/caddy/Caddyfile <<'PLOTHAM_CADDYFILE_END'
 	}
 }
 
-staging.plotham.com {
+(staging) {
 	import common
+	header X-Robots-Tag "noindex, nofollow"
+}
+
+# Production
+
+plotham.com {
+	import common
+	handle {
+		root * /srv/plotham/production/site
+		file_server
+	}
+	handle_errors 404 {
+		root * /srv/plotham/production/site
+		rewrite * /404.html
+		file_server
+	}
+}
+
+www.plotham.com {
+	import common
+	redir https://plotham.com{uri} permanent
+}
+
+docs.plotham.com {
+	import common
+	handle {
+		root * /srv/plotham/production/docs
+		file_server
+	}
+	handle_errors 404 {
+		root * /srv/plotham/production/docs
+		rewrite * /404.html
+		file_server
+	}
+}
+
+api.plotham.com, app.plotham.com {
+	import common
+	handle {
+		reverse_proxy 127.0.0.1:8091
+	}
+}
+
+# Staging
+
+staging.plotham.com {
+	import staging
 	handle {
 		root * /srv/plotham/staging/site
 		file_server
@@ -260,7 +308,7 @@ staging.plotham.com {
 }
 
 docs.staging.plotham.com {
-	import common
+	import staging
 	handle {
 		root * /srv/plotham/staging/docs
 		file_server
@@ -273,7 +321,7 @@ docs.staging.plotham.com {
 }
 
 api.staging.plotham.com, app.staging.plotham.com {
-	import common
+	import staging
 	handle {
 		reverse_proxy 127.0.0.1:8090
 	}
@@ -303,13 +351,15 @@ systemctl restart caddy
 say "8/9 Automatic deployment from GitHub"
 cat > /usr/local/lib/plotham/pull.sh <<'PLOTHAM_PULL_END'
 #!/usr/bin/env bash
-# Plotham: pull new versions of main from GitHub and deploy them (task 1.3).
+# Plotham: pull new versions from GitHub and deploy them (task 1.3).
 #
-# Runs every minute as the user "plotham" (plotham-pull.timer, see setup.sh). The code
-# comes with the read-only key ~/.ssh/deploy_key, so GitHub holds no secrets of the
-# server. After each deployment or task the server pushes its logs and state to the
-# private repository plotham-ops with ~/.ssh/ops_key; anyone can see only the short
-# public state at /.well-known/plotham/status.json.
+# Runs every minute as the user "plotham" (plotham-pull.timer, see setup.sh). Staging
+# follows main (~/eu-pdf); production runs the release named on main in
+# deploy/server/production.version (~/eu-pdf-prod). The code comes with
+# the read-only key ~/.ssh/deploy_key, so GitHub holds no secrets of the server. After
+# each deployment or task the server pushes its logs and state to the private repository
+# plotham-ops with ~/.ssh/ops_key; anyone can see only the short public state at
+# /.well-known/plotham/status.json (staging) and production.json.
 #
 # One-off tasks: deploy/server/tasks/NNNN-name.sh run once each, as "plotham", and their
 # output goes to plotham-ops too. A new version of this file is installed by
@@ -320,6 +370,7 @@ REPO=${PLOTHAM_REPO:?}
 OPS_REPO=${PLOTHAM_OPS_REPO:?}
 home=${HOME:?}
 src=$home/eu-pdf
+prod=$home/eu-pdf-prod
 state=$home/state
 ops=$home/ops
 public=/srv/plotham/public
@@ -347,6 +398,16 @@ public_status() {
         > "$public/.status.json" && mv "$public/.status.json" "$public/status.json"
 }
 
+# The same for production, with the name of its version.
+production_status() {
+    local commit version
+    commit=$(head -c 12 "$state/production-deployed" 2>/dev/null || true)
+    version=$(cat "$state/production-version" 2>/dev/null || true)
+    jq -n --arg state "$1" --arg version "$version" --arg commit "$commit" --arg at "$(stamp)" \
+        '{environment: "production", state: $state, version: $version, commit: $commit, checked_at: $at}' \
+        > "$public/.production.json" && mv "$public/.production.json" "$public/production.json"
+}
+
 # Private report: new logs and the state of the server go to plotham-ops.
 report() {
     touch "$state/unreported"
@@ -371,6 +432,8 @@ report() {
             echo "updated:  $(stamp)"
             echo "deployed: $(cat "$state/deployed" 2>/dev/null || true)"
             echo "failed:   $(cat "$state/failed" 2>/dev/null || true)"
+            echo "production: $(cat "$state/production-version" 2>/dev/null || true) $(cat "$state/production-deployed" 2>/dev/null || true)"
+            echo "production failed: $(cat "$state/production-failed" 2>/dev/null || true)"
             echo
             uptime
             echo
@@ -429,7 +492,55 @@ else
     public_status ok
 fi
 
-# 3. One-off tasks from the repository, each once.
+# 3. Production: the commit of main named in deploy/server/production.version (as the
+# file is on main now), in its own checkout. As for staging, a version that failed is
+# tried again only with ~/state/production-force. Nothing happens while the file is missing.
+release=$(git show "$target:deploy/server/production.version" 2>/dev/null || true)
+prod_version=$(printf '%s\n' "$release" | sed -n 's/^version=\(v[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$/\1/p' | tail -n 1)
+prod_commit=$(printf '%s\n' "$release" | sed -n 's/^commit=\([0-9a-f]\{40\}\)$/\1/p' | tail -n 1)
+if [ -n "$prod_version" ] && [ -n "$prod_commit" ]; then
+    prod_deployed=$(cat "$state/production-deployed" 2>/dev/null || true)
+    prod_failed=$(cat "$state/production-failed" 2>/dev/null || true)
+    if [ "$prod_commit" != "$prod_deployed" ] \
+        && { [ "$prod_commit" != "$prod_failed" ] || [ -e "$state/production-force" ]; }; then
+        if [ ! -d "$prod/.git" ]; then
+            rm -rf "$prod"
+            git_with deploy_key clone -q --no-checkout "$REPO" "$prod" 2>"$state/production-fetch-error.txt"
+        fi
+        if ! cd "$prod" 2>/dev/null \
+            || ! git_with deploy_key fetch -q origin main 2>"$state/production-fetch-error.txt"; then
+            production_status fetch-failed
+        elif ! git cat-file -e "$prod_commit^{commit}" 2>/dev/null; then
+            production_status unknown-commit
+        else
+            rm -f "$state/production-force"
+            git checkout -q -f --detach "$prod_commit"
+            log=$state/logs/$(date -u +%Y%m%dT%H%M%SZ)-production-$prod_version.log
+            production_status deploying
+            PLOTHAM_ENV=production timeout 45m bash deploy/server/deploy.sh "$prod_deployed" >"$log" 2>&1
+            code=$?
+            if [ "$code" -eq 0 ]; then
+                echo "$prod_commit" > "$state/production-deployed"
+                echo "$prod_version" > "$state/production-version"
+                rm -f "$state/production-failed"
+                production_status ok
+                report "production $prod_version (${prod_commit:0:7}): ok"
+            else
+                echo "exit code: $code" >>"$log"
+                echo "$prod_commit" > "$state/production-failed"
+                production_status failed
+                report "production $prod_version (${prod_commit:0:7}): failed (exit code $code)"
+            fi
+        fi
+        cd "$src" || exit 1
+    elif [ "$prod_commit" = "$prod_failed" ]; then
+        production_status failed
+    else
+        production_status ok
+    fi
+fi
+
+# 4. One-off tasks from the repository, each once.
 for task in deploy/server/tasks/[0-9]*.sh; do
     [ -e "$task" ] || continue
     name=$(basename "$task")
@@ -441,7 +552,7 @@ for task in deploy/server/tasks/[0-9]*.sh; do
     report "task $name"
 done
 
-# 4. A report that could not be sent is sent again; the state goes out once a day.
+# 5. A report that could not be sent is sent again; the state goes out once a day.
 if [ -e "$state/unreported" ]; then
     report "retry"
 fi
