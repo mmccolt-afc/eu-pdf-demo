@@ -1,9 +1,9 @@
-Subject: Payment received: €35.09
+Subject: Payment received: €18.15
 
 Thank you! We received your payment.
 
 Invoice: EU-2027-000001
-Amount: €35.09
+Amount: €18.15
 Plan: Starter
 Paid until: 1 February 2027
 
